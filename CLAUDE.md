@@ -17,20 +17,6 @@ When working in Claude Code:
 
 Do not treat this file as the source of process truth.
 
-## Done-Disziplin und Volume-Falle
+## Completion
 
-Die "Volume-Falle": Viele Changes parallel implementiert, einige fälschlich
-als done gemeldet (Util geschrieben, nirgends importiert; Schema verschärft,
-nicht aktiviert; re-exports vergessen; Script fehlt komplett). Typecheck +
-Test blieben grün, weil sie den ungetesteten Pfad nicht testen.
-
-Die in `AGENTS.md` ausgelösten Verfahren unter `workflow/procedures/`
-sind verbindlich: verification (Done), preservation (Writing lane admission)
-und delegation (Sub-Agent Output Format).
-
-**Vor einem finalen `done`/`fertig`-Claim:**
-`workflow/scripts/change-done.sh --change <id>` exit 0 prüfen.
-
-Implementierungs- und Deploy-Zwischenstände nennen ihre konkrete Evidence,
-sind aber keine Done-Claims. Normale Breadcrumbs benötigen keine Abschluss-
-zeremonie. Arbeitskontext und Scheduling folgen ausschließlich AGENTS.md.
+Use actual connected-entrypoint evidence and applicable product/effect checks. The read-only change-done helper is optional; explicit Workflow-Complete commits check their indexed record without a prior manual call. Ordinary saves never imply completion. The Bash Git-bypass safety guard remains active.

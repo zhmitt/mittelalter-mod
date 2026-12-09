@@ -106,7 +106,7 @@ validation without being inferred as completion claims.
 ### Requirement: Outcome precedence and compact change memory
 
 The workflow SHALL treat observable acceptance as primary and keep a change
-compact: one outcome, at most three acceptance criteria, non-goals, short tasks,
+compact: one outcome, concrete acceptance criteria, non-goals, short tasks,
 recorded operative decisions, and one next action.
 
 #### Scenario: Supporting ceremony is not causally required

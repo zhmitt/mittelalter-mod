@@ -5,13 +5,7 @@ category: workflow
 tags: [archive, openspec, completion]
 ---
 
-Before archiving, confirm that:
-
-1. `workflow/scripts/post-impl-check.sh` passes
-2. the change has complete specs, tasks, and verification evidence
-
-Prefer `openspec archive <change-id>` when the OpenSpec CLI is available.
-After archiving, refresh `workflow/state/task-registry.md`.
-
-If `.github/project-sync.json` exists, run `workflow/scripts/github-sync.sh archive <change-id>` to close the tracking issue and mark the board card Done.
-
+Read AGENTS.md. Archive only if useful after actual acceptance; no separate
+manual change-done call is required. Keep the owning record and results readable;
+use existing Git/filesystem or an OpenSpec CLI that supports this single-record
+format. Never manufacture old mandatory artifacts or repeat tests just to archive.

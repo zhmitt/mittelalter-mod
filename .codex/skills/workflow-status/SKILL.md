@@ -3,8 +3,7 @@ name: workflow-status
 description: Inspect canonical workflow state in the repository.
 ---
 
-Read compact NEXT-SESSION and query `workflow/scripts/phase-status.sh --change <id>`
-for the selected change (omit --change for an overview). Inspect the registry only
-for cross-change scheduling; use tasks-sync --dry-run only to check freshness.
-Query relevant status-log entries on demand, not all history. Do not infer status
-from tool-local state or mutate derived state during a read-only status request.
+Read AGENTS.md and run workflow/scripts/phase-status.sh --change <id> for the
+selected owning record. Use --all only for an explicit overview. Status is read-only;
+no registry freshness, history scan, scaffolding or tool-local state is required.
+Report actual acceptance, evidence limits, blocker and next action.
