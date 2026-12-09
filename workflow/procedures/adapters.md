@@ -1,46 +1,31 @@
-# Adapters procedure
+# Tool adapters and starter adoption
 
-Read only when the core names this trigger. Retained repository-specific details.
+Goal: every tool and actual working lane follows the same delivery contract.
 
-## Canonical workflow surface
+Codex skills, Claude commands/hooks, Gemini commands/skills/agents and optional
+prompt sources reference AGENTS.md and the owning tasks.md. They must not invent
+another lifecycle or mandatory artifact. No automatic prepare/sync/check on each
+edit, compulsory role telemetry, opt-in legacy validator or parallel process.
 
-Use these scripts as the operational API:
+The existing entrypoints are selected individually, never run as a ritual chain:
 
-```bash
-workflow/scripts/phase-status.sh
-workflow/scripts/tasks-sync.sh
-workflow/scripts/tasks-sync.sh --check
-workflow/scripts/milestone-sync.sh --summary "..."
-workflow/scripts/milestone-check.sh --staged --mode warn
-workflow/scripts/post-impl-prepare.sh --summary "..."
-workflow/scripts/post-impl-check.sh
-workflow/scripts/session-close.sh --summary "..."
-workflow/scripts/worktree-doctor.sh
-workflow/scripts/worktree-doctor.sh --branch <branch>
-workflow/scripts/worktree-close.sh --summary "..."
-workflow/scripts/worktree-close.sh --summary "..." --remove --change <change-id>
-```
+- phase-status.sh --change <id>: read the selected record; --all is an explicit overview.
+- change-done.sh --change <id>: optional read-only record consistency check; explicit completion commits invoke it.
+- checkpoint-commit-check.sh: validate a staged owning record for an explicit incomplete handoff.
+- tasks-sync.sh / session-close.sh: optional derived display, not state synchronization.
 
-## Tool adapter policy
+Retired preparation/milestone entrypoints may point to this same path; they must
+not retain the previous multi-file lifecycle. Historical state stays readable.
 
-### Claude Code
+For downstream adoption verify each actual cwd/HEAD, dirty/index ownership,
+effective hook files (not merely hookspath), adapters and loaded instructions.
+Prepare one coherent cutover from a reviewed exact upstream commit, replacing old
+entrypoints. Preserve app-specific acceptance/effect gates and unrelated dirty
+work. Coordinate active owners so product work and in-flight operations continue
+safely; a governance update never reauthorizes a consumed lease/retry/deployment.
+No global rebase, process freeze or runtime restart is implied.
 
-- Slash commands, subagents, and hooks are allowed.
-- They are accelerators only.
-- They must delegate to `openspec/` and `workflow/scripts/`.
-
-### Gemini CLI
-
-- Commands, skills, and subagents are allowed.
-- Workspace-level Gemini subagents may be enabled in `.gemini/settings.json`.
-- They must mirror the same workflow surface.
-- They must not define exclusive process rules.
-
-### Codex
-
-- Repo-local skills are the primary Codex integration.
-- Codex app multi-agent workflows should be used for non-trivial work when the task can be isolated cleanly.
-- Prefer `explorer` agents for read-only investigation, spec/doc/codebase search, and root-cause analysis.
-- Prefer `worker` agents for bounded implementation, targeted tests, verification, and documentation updates with explicit ownership and disjoint write sets.
-- Optional global prompts are convenience only.
-- Global prompts must be generated from versioned repo sources.
+For a new application customize product/configuration and actual checks with
+existing tooling. Keep this template product-agnostic and update shared rules
+here first. Optional global prompts are generated from versioned repo sources;
+never silently install global hooks/prompts as part of repository adoption.

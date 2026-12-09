@@ -3,12 +3,11 @@ name: openspec-verify
 description: Verify evidence before a change is considered complete.
 ---
 
-Verify the changed slice and its applicable high-risk controls; do not add
-unrelated full evidence or independent review. Reuse valid decisions and
-evidence unless an attested dependency changed. Use `@opsx-verifier` only when
-genuinely independent judgment is required.
-
-For final completion, use `workflow/scripts/post-impl-check.sh` and ensure
-`verification.md`, status entries, and reports exist. Reserve
-`workflow/scripts/milestone-sync.sh` for durable Claim Release, not ordinary
-breadcrumbs.
+Read AGENTS.md and the selected owning tasks.md. Check actual acceptance,
+connected callers and relevant positive/negative contracts on the exact candidate.
+Reuse valid unchanged evidence; retain applicable independent review and effect
+gates. Record actual commands/results and limits in that same record.
+workflow/scripts/change-done.sh --change <id> is an optional consistency check;
+Workflow-Complete commits check the indexed record without a prior manual call.
+Neither proves evidence sufficient. Pending CI/runtime/review remains pending.
+No extra verification/report/status/registry files are required.
