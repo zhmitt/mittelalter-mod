@@ -11,6 +11,19 @@ only reference it. Local product, legal and opt-in rules below remain binding.
 
 ## Start and deliver
 
+- At session start, fetch origin and compare the checkout with its upstream.
+  If local main is behind or has diverged from origin/main, report it before
+  writing and do not build new work on a diverged base. If origin or upstream
+  cannot be checked, report that limitation rather than assuming it is current.
+- Before ending a session or handing off, list commits not on origin (branch,
+  count and subjects). Ask the owner once for push authority, or record in the
+  owning tasks.md why they stay local. Reuse an existing pending request;
+  never end silently with unpushed commits.
+- After an owned work branch is merged into main and pushed, remove its worktree
+  and delete the branch in the same task unless it holds unmerged work. Apply
+  existing ownership, preservation and managed-worktree cleanup safeguards;
+  this is owned cleanup, not general tidying.
+
 - Read this core, the current NEXT-SESSION and selected plan once. Query historical
   status only for a specific unresolved question; reread changed dependencies, not
   all context before each mutation. Check branch/HEAD and dirty ownership first.
