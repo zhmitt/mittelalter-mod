@@ -11,14 +11,22 @@ assert_contract() {
   local spec="$repo/openspec/specs/workflow-governance/spec.md"
 
   [[ -f "$agents" && -f "$handoff" && -f "$spec" ]]
-  [[ "$(rg -c '^## Environment-scoped autonomy$' "$agents")" -eq 1 ]]
-  rg -Fq 'environment-scoped authorization envelope' "$agents"
-  rg -Fq 'never authorizes Production, IAM/secret or' "$agents"
-  rg -Fq 'cannot expand a native sandbox, connector, or provider' "$agents"
-  rg -Fq 'genuine human input or judgment' "$agents"
-  rg -Fq 'terminally quiet' "$agents"
-  rg -Fq 'scope/over-engineering audit is read-only' "$agents"
-  rg -Fq '## Environment-scoped authorization envelope' "$handoff"
+  if grep -Fq '# Shared delivery contract' "$agents"; then
+    rg -Fq 'A non-production grant covers only its named target and actions.' "$agents"
+    rg -Fq 'Never bypass denial.' "$agents"
+    rg -Fq 'a genuine human-only input' "$spec"
+    rg -Fq 'monitor terminally quiet' "$spec"
+    rg -Fq '## Environment envelope' "$handoff"
+  else
+    [[ "$(rg -c '^## Environment-scoped autonomy$' "$agents")" -eq 1 ]]
+    rg -Fq 'environment-scoped authorization envelope' "$agents"
+    rg -Fq 'never authorizes Production, IAM/secret or' "$agents"
+    rg -Fq 'cannot expand a native sandbox, connector, or provider' "$agents"
+    rg -Fq 'genuine human input or judgment' "$agents"
+    rg -Fq 'terminally quiet' "$agents"
+    rg -Fq 'scope/over-engineering audit is read-only' "$agents"
+    rg -Fq '## Environment-scoped authorization envelope' "$handoff"
+  fi
   rg -Fq 'Canonical target identity:' "$handoff"
   rg -Fq 'User-only inputs:' "$handoff"
   rg -Fq 'Terminal wait notification:' "$handoff"

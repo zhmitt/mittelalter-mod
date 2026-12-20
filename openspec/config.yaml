@@ -1,3 +1,4 @@
+# Upstream template: app.dev-template@171cf1433bd5a760f3c811fdf49f6bcdf19b8c40
 schema: spec-driven
 
 context: |
@@ -5,7 +6,7 @@ context: |
   built on NeoForge (Java/Gradle stack).
   Canonical governance lives in AGENTS.md.
   Canonical behavior and change history live in openspec/.
-  Canonical execution state and deterministic checks live in workflow/.
+  Each strand owns one openspec/changes/<id>/tasks.md. Deterministic checks live in workflow/.
   Keep tool adapters thin and do not move process truth into tool-specific files.
   This project inherits its hybrid Claude/Gemini/Codex workflow from
   the app.dev-template baseline; product-specific specs (blocks, items,
@@ -25,6 +26,7 @@ rules:
     - Explain any repo-local conventions added beyond stock OpenSpec.
     - For workflow or tooling changes, explain workspace ownership, branch handoff, and checkpoint strategy when applicable.
   tasks:
+    - Use one Strand header, Outcome, Acceptance checkboxes, Verification and Next. Add Blocker for incomplete handoff.
     - Include steps for updating canonical docs, scripts, and any affected adapters.
     - Include verification steps for deterministic scripts and adapter parity.
 

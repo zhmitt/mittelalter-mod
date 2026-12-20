@@ -62,19 +62,19 @@ Optional:
 - Vorgeschlagene Arbeit liegt in `openspec/changes/<change-id>/`
 - Archivierte Historie liegt in `openspec/changes/archive/`
 
-### Ausführung und operationaler Zustand
+### Stand und Übergabe
 
-- `workflow/scripts/phase-status.sh`
-- `workflow/scripts/tasks-sync.sh`
-- `workflow/scripts/tasks-sync.sh --check`
-- `workflow/scripts/milestone-sync.sh --summary "..."`
-- `workflow/scripts/milestone-check.sh --staged --mode warn|enforce`
-- `workflow/scripts/post-impl-check.sh`
-- `workflow/scripts/session-close.sh --summary "..."`
+Pro Aufgabe genügt eine Datei `openspec/changes/<id>/tasks.md` mit einem
+Strand-Kopf und den Abschnitten Outcome, Acceptance, Verification und Next.
+Die Annahmekriterien sind Checklistenpunkte. Den aktuellen Stand zeigen
+`workflow/scripts/phase-status.sh --change <id>` und für die Übersicht
+`workflow/scripts/tasks-sync.sh --json` an.
 
-An bedeutsamen Implementierungs-Checkpoints `milestone-sync.sh` bevorzugen, damit `verification.md`, `workflow/state/status.md`, `workflow/state/NEXT-SESSION.md`, Reports und die Task-Registry synchron bleiben.
-
-Bevor ein Change als "done" gilt: `workflow/scripts/change-done.sh --change <id>` muss mit Exit-Code 0 durchlaufen (siehe `AGENTS.md`, Abschnitt "Definition of Done").
+Für eine offene Übergabe den geprüften Stand, Blocker und nächsten Schritt
+in derselben Datei festhalten und mit `Workflow-Checkpoint: <id>` sichern.
+`Workflow-Complete: <id>` prüft beim Commit die vorgemerkte Fassung.
+Die manuelle Prüfung mit `workflow/scripts/change-done.sh --change <id>`
+ist optional. Entscheidend bleiben die tatsächlichen Ergebnisse.
 
 ### Tool-Adapter
 

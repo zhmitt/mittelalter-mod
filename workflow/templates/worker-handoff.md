@@ -4,7 +4,7 @@
 
 - Change id: `<change-id|none>`
 - Outcome: `<one observable result>`
-- Acceptance: `<up to three criteria>`
+- Acceptance: `<concrete criteria for the assigned outcome>`
 - Owned scope: `<files, components, or resources>`
 - Excluded scope: `<explicit exclusions or none>`
 - Baseline and workspace: `<branch>@<commit>; workspace mode>`
@@ -72,8 +72,8 @@ inherited authority. Derived prerequisites inside the allowed chain do not need
 conversational re-approval. A provider branch or source ref does not by itself
 identify the environment. Native platform boundaries still apply; one rejected
 enveloped external write produces one consolidated capability mismatch, not
-serial requests for the same human confirmation. `user_action_pending` is
-reserved for a real human-only input or judgment, while `external_wait` remains
+serial requests for the same human confirmation. `needs_martin` is
+reserved for a real human-only input or judgment, while `waiting` remains
 terminal-only and quiet.
 
 ## Inherited authority extension — only for a delegated worker
@@ -97,8 +97,7 @@ request the narrowest actionable permission.
 
 - Commit trailer: `Workflow-Checkpoint: <change-id>`
 - Trigger: `<handoff|external wait|claim release|material rescope>`
-- Staged evidence: `<tasks.md, verification completed/checks/open-gates/next,
-  checkpointed status, report, NEXT-SESSION resume step, fresh task registry>`
+- Staged evidence: `<owning tasks.md with candidate, actual results, Blocker, open gates and owner>`
 - Exact resume step: `<one executable next action>`
 
 Do not use this extension for an ordinary local breadcrumb or a completed
