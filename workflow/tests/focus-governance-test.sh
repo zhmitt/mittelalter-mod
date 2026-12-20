@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 route="$root/workflow/scripts/finding-route.sh"; policy="$root/AGENTS.md"; handoff="$root/workflow/templates/worker-handoff.md"
-grep -Fq 'Shared focus and orchestration baseline' "$policy" || grep -Fq 'Focus and Scope Control' "$policy" || grep -Fq 'Session Contract' "$policy"
+grep -Fq 'Treat unrelated findings as follow-ups.' "$policy"
 grep -Fq 'Record no more than three.' "$handoff"
 base=(--blocks-acceptance no --critical-risk no --concrete-evidence yes --prioritized no)
 [[ "$("$route" "${base[@]}")" == park_in_handoff ]]

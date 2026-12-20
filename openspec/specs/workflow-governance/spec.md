@@ -19,7 +19,7 @@ The repository SHALL require an OpenSpec change for non-trivial work.
 
 #### Scenario: Trivial maintenance is proposed
 - **WHEN** a change is a typo-only fix, comment-only fix, or tiny bug restoration
-- **THEN** the repository MAY skip formal change scaffolding
+- **THEN** the owner SHALL use the same compact record without a separate proposal
 
 ### Requirement: Bounded non-production chains use environment-scoped authority
 The workflow SHALL allow one environment-scoped authorization envelope for a
@@ -48,8 +48,8 @@ scope expansion; it SHALL NOT expand native platform approval boundaries.
 - **AND** SHALL NOT issue serial conversational confirmations for that step
 
 ### Requirement: Human gates and external waits stay minimal
-The workflow SHALL reserve `user_action_pending` for a genuine human-only input
-or judgment and SHALL keep an `external_wait` monitor terminally quiet. A
+The workflow SHALL reserve `needs_martin` for a genuine human-only input
+or judgment and SHALL keep a `waiting` monitor terminally quiet. A
 scope/over-engineering audit SHALL be read-only and SHALL NOT create work or
 mutate workflow state by itself.
 
@@ -57,7 +57,7 @@ mutate workflow state by itself.
 - **GIVEN** a valid non-production envelope permits the smoke test
 - **AND** the next value exists only in a human-controlled inbox
 - **WHEN** the code is needed
-- **THEN** the state SHALL become `user_action_pending`
+- **THEN** the state SHALL become `needs_martin`
 - **AND** the request SHALL name only that human input
 
 #### Scenario: CI is pending
@@ -73,41 +73,12 @@ mutate workflow state by itself.
 - **THEN** it SHALL report the classification without creating a task or
   changing a change state
 
-### Requirement: Incomplete work SHALL use an explicit checkpoint gate
-The workflow SHALL distinguish an incomplete checkpoint commit from a Done
-claim. A meaningful verified slice MAY be preserved before handoff, external
-wait, writing-claim release, or material rescope without time-, line-, or
-commit-count quotas. The commit SHALL declare `Workflow-Checkpoint:
-<change-id>` and stage matching tasks, verification with completed work,
-focused checks, open gates and exact resume step, checkpointed status, report,
-NEXT-SESSION state and fresh task registry.
-
-#### Scenario: Verified incomplete slice is handed off
-- **GIVEN** an active change has unfinished tasks and staged matching evidence
-- **WHEN** its commit declares the exact checkpoint trailer
-- **THEN** the pre-commit gate SHALL accept it without requiring all tasks
-- **AND** the change SHALL remain incomplete
-
-#### Scenario: Checkpoint evidence is absent or ambiguous
-- **GIVEN** an active incomplete change seeks a checkpoint
-- **WHEN** its trailer, staged evidence, or exact resume step is absent or
-  belongs to another change
-- **THEN** the pre-commit gate SHALL reject the commit
-
-### Requirement: Checkpoints SHALL NOT establish Done
-`workflow/scripts/change-done.sh --change <id>` SHALL remain the only Done
-authority. The checkpoint validator SHALL reject an all-complete change from
-the checkpoint path, and incomplete work SHALL fail the final completion gate.
-Proposal-only documentation commits SHALL retain normal registry and spec-drift
-validation without being inferred as completion claims.
-
 ## Lean delivery requirements
 
 ### Requirement: Outcome precedence and compact change memory
 
 The workflow SHALL treat observable acceptance as primary and keep a change
-compact: one outcome, concrete acceptance criteria, non-goals, short tasks,
-recorded operative decisions, and one next action.
+compact. Scope, decisions and detailed tasks are optional.
 
 #### Scenario: Supporting ceremony is not causally required
 - **WHEN** a report, registry field, review, delegation, or evidence artifact has
@@ -135,23 +106,9 @@ parallel ownership, specialized capability, or required independent judgment.
 - **WHEN** a slice is isolated, reversible, and carries no concrete high-risk gate
 - **THEN** one targeted check and a coherent breadcrumb are sufficient
 
-### Requirement: Breadcrumb and Claim Release separation
+### Requirement: Ownership follows actual writing
 
-An ordinary incomplete progress commit SHALL use `Change-Id` and a focused
-`Test: ... exit 0`; full checkpoint evidence and
-`Workflow-Checkpoint` SHALL be reserved for handoff, external wait needing
-resume state, writing-claim release, or material rescope.
-
-#### Scenario: Final completion
-- **WHEN** a change is claimed Done
-- **THEN** `workflow/scripts/change-done.sh --change <id>` MUST exit 0
-
-### Requirement: Mutable ownership schedules work
-
-Every active change SHALL have exactly one of `active_write`,
-`external_wait`, `user_action_pending`, `parked`, `ready_for_verify`,
-`ready_for_archive`, or `done`; only `active_write` consumes writing
-capacity.
+Only an active writer SHALL consume writing capacity.
 
 #### Scenario: Preserved unfinished work
 - **WHEN** incomplete work is parked or waiting without an active writer
@@ -176,3 +133,50 @@ or findings extensions only when their named trigger applies.
 #### Scenario: Local bounded handoff
 - **WHEN** no external capability, rescope, checkpoint, or visible task is involved
 - **THEN** omitted extension fields are treated as not applicable
+
+### Requirement: One owning record
+Every strand including a small fix or release SHALL use one tasks.md with the
+Strand header, Outcome, Acceptance checkboxes, Verification and Next. Scope,
+Tasks and design material are optional. An unfinished handoff requires Blocker.
+The header describes the work. Project describes a separate lifecycle.
+Older records remain readable and adopt the header on their next owned update.
+
+#### Scenario: Ordinary progress
+- **WHEN** a coherent slice is saved
+- **THEN** cheap staged safety checks SHALL apply
+- **AND** no proposal/design/verification/report/status/registry/NEXT bundle,
+  role telemetry, full suite or completion approval SHALL be inferred.
+
+### Requirement: Actual evidence and effect gates
+The integration owner SHALL verify agreed behavior on the exact relevant
+candidate, reuse unchanged valid results and retain applicable independent
+review, positive/negative evidence, target/authority/integrity/recovery controls.
+Production, IAM/secrets, real payment, public communication, irreversible work,
+new/unbounded cost, scope expansion and push/merge SHALL require explicit authority.
+Native controls and product-specific professional/legal rules SHALL remain binding.
+
+#### Scenario: Documentation changes without runtime dependency change
+- **WHEN** only a supporting description changes
+- **THEN** valid unchanged behavior evidence MAY be reused
+- **AND** time/identity-bound and changed-dependency checks SHALL still apply.
+
+### Requirement: Exact ownership and continuation
+Main SHALL own integration and the shared index. Parallel writes SHALL have
+disjoint files/resources. Existing dirty/staged work and pending operations SHALL
+be preserved. Wait/parked work SHALL NOT freeze unrelated product delivery.
+
+#### Scenario: External operation ends
+- **WHEN** its single quiet bounded observer returns a terminal result
+- **THEN** the continuation owner SHALL perform the authorized next action or
+  record the exact blocker and resume trigger
+- **AND** monitor termination SHALL NOT imply accepted delivery.
+
+### Requirement: Smallest causal scope
+New findings SHALL default to follow-up unless causally necessary for current
+acceptance or concrete safety. A material reset SHALL replace superseded scope
+in the owning record without another critical path or mandatory reset platform.
+
+#### Scenario: Repeated unsuccessful approach
+- **WHEN** two approaches fail, two unplanned fixes occur or three commits bring
+  no acceptance progress
+- **THEN** the owner SHALL reconsider the simplest path before adding machinery.

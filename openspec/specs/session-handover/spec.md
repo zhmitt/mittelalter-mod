@@ -1,20 +1,23 @@
-# Session Handover
+# Durable handoff
 
 ## Requirements
 
-### Requirement: Session close updates canonical state
-The repository SHALL provide a deterministic session close workflow.
+### Requirement: Preserve exact resumable work once
+A durable incomplete-work handoff SHALL preserve the actual candidate/artifact,
+results/blocker, open gates, owner and exact next action in the staged owning
+record with Workflow-Checkpoint intent. It SHALL NOT establish Done or require
+verification/report/status/NEXT/registry bundles. Exact external operation and
+consumed permissions SHALL survive handoff unchanged.
 
-#### Scenario: Session is closed with a summary
-- **WHEN** `workflow/scripts/session-close.sh --summary "..."` runs
-- **THEN** it SHALL refresh the task registry
-- **AND** append an entry to `workflow/state/status.md`
-- **AND** rewrite `workflow/state/NEXT-SESSION.md`
+#### Scenario: Unfinished work is handed over
+- **WHEN** an owned incomplete record has honest results and exact resume state
+- **THEN** the checkpoint path SHALL accept preservation without requiring all
+  acceptance to pass
+- **AND** actual source/safety/ownership checks SHALL remain operative.
 
-### Requirement: Session state remains tool-neutral
-Session handover artifacts SHALL be readable and writable regardless of the active CLI tool.
+### Requirement: Session display is read-only
+session-close.sh SHALL offer optional display and SHALL NOT manufacture state.
 
-#### Scenario: Different tool is used next session
-- **WHEN** the next session starts in another supported tool
-- **THEN** that tool SHALL be able to recover context from `workflow/state/` without relying on tool-local memory
-
+#### Scenario: Another tool resumes
+- **WHEN** another tool reads the owning record and exact preserved candidate
+- **THEN** it SHALL be able to resume without tool-local role logs or hidden state.

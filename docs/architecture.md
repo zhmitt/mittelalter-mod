@@ -37,18 +37,10 @@ It answers:
 `workflow/` contains operational behavior that should remain stable across tools.
 
 - `workflow/scripts/` is the machine-facing API
-- `workflow/scripts/milestone-sync.sh` records meaningful implementation checkpoints in canonical state
-- `workflow/scripts/milestone-check.sh` detects implementation drift against canonical milestone artifacts
-- `workflow/scripts/post-impl-prepare.sh` scaffolds canonical evidence before final verification
-- `workflow/state/` stores operational state and evidence
-
-This layer provides:
-
-- status detection
-- task aggregation
-- milestone checkpointing
-- post-implementation gating
-- session handover
+- `openspec/changes/<id>/tasks.md` holds the outcome, acceptance criteria, verification and next action
+- `phase-status.sh` and `tasks-sync.sh` derive the selected status and overview
+- The milestone and preparation aliases show read-only views. Historical `workflow/state/` files stay readable.
+- The commit-message hook checks the indexed record for explicit checkpoint or completion intent.
 
 ### 4. Tool adapter layer
 
