@@ -31,14 +31,15 @@ mittelalter-mod/
 ├── .codex/
 ├── build.gradle
 ├── gradle.properties
-├── src/
-└── tests/
+└── src/
+    ├── main/
+    └── test/java/
 ```
 
 ## Voraussetzungen
 
 - Git
-- JDK (siehe `gradle.properties` für die geforderte Java-Version)
+- JDK 25 gemäß `build.gradle`. Der Gradle Wrapper ist im Repository enthalten.
 - Bash, `python3` (für Workflow-Skripte)
 - OpenSpec-Workflow-Skripte in `workflow/scripts/`
 
@@ -49,10 +50,14 @@ Optional:
 ## Loslegen
 
 ```bash
-./gradlew build      # baut das Mod-Jar
+./gradlew test       # führt die JUnit-Tests ohne Spielclient aus
+./gradlew build      # führt die Tests aus und baut das Mod-Jar
 ./gradlew runClient  # startet einen Test-Client mit dem Mod geladen
 ./gradlew runData    # generiert Daten (Recipes, Loot Tables, ...)
 ```
+
+GitHub Actions führt `./gradlew build` bei Pushes und Pull Requests mit JDK 25 aus.
+Den lokalen Testbericht findest du unter `build/reports/tests/test/index.html`.
 
 ## Kanonischer Workflow
 
